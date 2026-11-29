@@ -41,10 +41,10 @@ Both V3 workflows are disabled by default and enabled separately.
 
 | Area | Current scope | Status |
 | --- | --- | --- |
-| V1 — Capture | PR capture, extraction, search, review, and audit history | Implemented |
-| V2 — Context | Automatic GitHub issue linking, synchronized metadata, and manual context links | Implemented |
-| V3 — Intelligence | Reviewed decision relationships and advisory open-PR conflict detection | Implemented |
-| Observability | Metrics, dependency health, and alerting | In development |
+| V1 — Capture | PR capture, search, review, and audit history | Implemented |
+| V2 — Context | Automatic GitHub issue linking/sync and manual context links | Implemented |
+| V3 — Intelligence | Reviewed relationships and advisory PR warnings | Implemented |
+| Observability | Metrics, dependency health, and alerts | In&nbsp;development |
 
 ### Observability rollout
 
