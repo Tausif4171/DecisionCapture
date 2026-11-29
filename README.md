@@ -12,7 +12,7 @@ Consider a team that replaces JWT authentication with server-managed sessions. T
 
 DecisionCapture preserves the earlier reasoning and can surface it in the new PR as a potential conflict, with evidence and a link to the historical decision. The reviewer decides whether the warning applies.
 
-### V1: Capture decisions
+### Capture and review decisions
 
 Merged PRs arrive through a GitHub webhook or the included GitHub Action. DecisionCapture collects the title, description, commits, changed files, bounded diff, comments, reviews, and approvals.
 
@@ -20,30 +20,31 @@ A scoring step filters low-signal changes before AI extraction. Ollama extracts 
 
 Search finds stored decisions by text, repository, category, status, author, or source PR.
 
-### V2: Connect the context
+### Connect GitHub context
 
 DecisionCapture automatically links GitHub issues explicitly referenced in a merged PR description. Reviewers can also link issues through the issue picker or a manual URL.
 
 GitHub issue synchronization stores metadata and the last successful sync time. If an issue becomes unavailable, its link and last known metadata remain. Document and meeting URLs can be linked manually.
 
-### V3: Review relationships and conflicts
+### Discover decision relationships
 
-V3 has two separate workflows:
+Compare an approved decision with earlier approved decisions from the same repository. Suggestions include related, builds on, supersedes, and possible conflict. A reviewer must accept a suggestion before it becomes a confirmed relationship.
 
-- **Decision relationships:** Compare an approved decision with earlier approved decisions from the same repository. Suggestions include related, builds on, supersedes, and possible conflict. A reviewer must accept a suggestion before it becomes a confirmed relationship.
-- **Open-PR conflict detection:** Compare an eligible PR with earlier approved or rejected decisions. A bounded candidate search, embedding similarity, and evidence checks select potential conflicts. Results appear in the dashboard, a GitHub Check, and one updated bot comment.
+### Review potential PR conflicts
+
+Compare an eligible PR with earlier approved or rejected decisions. A bounded candidate search, embedding similarity, and evidence checks select potential conflicts. Results appear in the dashboard, a GitHub Check, and one updated bot comment.
 
 Warnings are advisory and use a neutral check conclusion when a potential conflict is found. Dismissal and resolution record the reviewer and note. New commits trigger fresh analysis and make older open warnings stale.
 
-Both V3 workflows are disabled by default and enabled separately.
+Relationship analysis and conflict detection are disabled by default and enabled separately.
 
 ## Project status
 
 | Area | Current scope | Status |
 | --- | --- | --- |
-| V1 — Capture | PR capture, search, review, and audit history | Implemented |
-| V2 — Context | Automatic GitHub issue linking/sync and manual context links | Implemented |
-| V3 — Intelligence | Reviewed relationships and advisory PR warnings | Implemented |
+| Capture | PR capture, search, review, and audit history | Implemented |
+| Context | Automatic GitHub issue linking/sync and manual context links | Implemented |
+| Intelligence | Reviewed relationships and advisory PR warnings | Implemented |
 | Observability | Metrics, dependency health, and alerts | In&nbsp;development |
 
 ### Observability rollout
@@ -78,42 +79,42 @@ curl -fsS -X POST http://localhost:4000/demo/pr
 
 This creates sample data in your local database. Wait for analysis, then open Decisions or Review queue. Inference time depends on your hardware.
 
-Local defaults use `AUTH_MODE=disabled` and keep both V3 workflows off. Configure GitHub authentication before exposing the dashboard publicly. See [GitHub setup](#github-setup) and [Enable V3](#enable-v3) for the next steps.
+Local defaults use `AUTH_MODE=disabled` and keep relationship analysis and conflict detection off. Configure GitHub authentication before exposing the dashboard publicly. See [GitHub setup](#github-setup) and [Enable relationship and conflict analysis](#enable-relationship-and-conflict-analysis) for the next steps.
 
 Stop the stack with `docker compose down`. Named volumes retain the database and downloaded models.
 
 ## Screenshots
 
-These four examples show V1 capture, V2 linked context, and both V3 workflows. Open an image to read it at its original size. Supporting screenshots are available below.
+These four examples show captured decisions, linked context, confirmed relationships, and PR conflict warnings. Open an image to read it at its original size. Supporting screenshots are available below.
 
 ### Decision Detail
 
-**V1:** [PR #15](https://github.com/Tausif4171/DecisionCapture/pull/15) records an indexing choice, reasoning from the review discussion, the alternative, expected impact, and capture history.
+[PR #15](https://github.com/Tausif4171/DecisionCapture/pull/15) records an indexing choice, reasoning from the review discussion, the alternative, expected impact, and capture history.
 
 ![Complete approved database decision page, including reasoning, source PR, changed file, and audit history](docs/screenshots/v1-decision.jpg)
 
 ### Linked GitHub Context
 
-**V2:** The decision from [PR #30](https://github.com/Tausif4171/DecisionCapture/pull/30) is linked to [issue #29](https://github.com/Tausif4171/DecisionCapture/issues/29), which verifies automatic linking. The issue's status and metadata are synchronized.
+The decision from [PR #30](https://github.com/Tausif4171/DecisionCapture/pull/30) is linked to [issue #29](https://github.com/Tausif4171/DecisionCapture/issues/29), which verifies automatic linking. The issue's status and metadata are synchronized.
 
 ![Complete decision page with a synchronized GitHub issue, source PR, reasoning, and audit history](docs/screenshots/v2-linked-context.jpg)
 
 ### Confirmed Decision Relationships
 
-**V3:** A reviewer confirmed that [PR #40](https://github.com/Tausif4171/DecisionCapture/pull/40), which prioritizes explicit PR context, is related to [PR #38](https://github.com/Tausif4171/DecisionCapture/pull/38), which recognizes Markdown rationale sections. The record includes evidence and reviewer attribution.
+A reviewer confirmed that [PR #40](https://github.com/Tausif4171/DecisionCapture/pull/40), which prioritizes explicit PR context, is related to [PR #38](https://github.com/Tausif4171/DecisionCapture/pull/38), which recognizes Markdown rationale sections. The record includes evidence and reviewer attribution.
 
 ![Complete decision page showing a confirmed relationship, its evidence, reviewer attribution, and audit events](docs/screenshots/v3-confirmed-relationship.jpg)
 
 ### Open-PR Conflict Review
 
-**V3:** [PR #56](https://github.com/Tausif4171/DecisionCapture/pull/56) tests a proposal against the rejected decision from [PR #55](https://github.com/Tausif4171/DecisionCapture/pull/55). Both use documentation-only authentication-policy fixtures; runtime authentication is unchanged.
+[PR #56](https://github.com/Tausif4171/DecisionCapture/pull/56) tests a proposal against the rejected decision from [PR #55](https://github.com/Tausif4171/DecisionCapture/pull/55). Both use documentation-only authentication-policy fixtures; runtime authentication is unchanged.
 
 ![Complete conflict review page showing the advisory notice, evidence, confidence, source links, and Dismiss and Resolve controls](docs/screenshots/v3-conflict-review.jpg)
 
 <details>
 <summary>More screenshots: Dashboard, Decision Memory, Review Queue, and GitHub PR Review Comment</summary>
 
-The V1 search, review queue, and PR comment images are earlier captures; their counts and navigation reflect that stage of development.
+The search, review queue, and PR comment images are earlier captures; their counts and navigation reflect that stage of development.
 
 ### Dashboard
 
@@ -123,26 +124,26 @@ This dashboard capture shows 25 stored decisions, review progress, recent decisi
 
 ### Decision Memory
 
-**V1:** Find decisions and their reasoning, then open the source record.
+Find decisions and their reasoning, then open the source record.
 
 ![Decision search with status and sort controls, showing captured decisions and reviewer attribution](docs/screenshots/decisions.png)
 
 ### Review Queue
 
-**V1:** Reviewers can correct extracted fields and approve or reject a pending decision. Fallback extraction is explicitly marked for human review.
+Reviewers can correct extracted fields and approve or reject a pending decision. Fallback extraction is explicitly marked for human review.
 
 ![A pending decision with editable fields, approval and rejection actions, and a fallback review notice](docs/screenshots/pending.png)
 
 ### GitHub PR Review Comment
 
-**V1:** The bot links the PR conversation back to the decision record and updates its comment as review progresses.
+The bot links the PR conversation back to the decision record and updates its comment as review progresses.
 
 ![Complete GitHub App review comment showing an approved decision, reviewer attribution, and a link to the stored record](docs/screenshots/github-pr-comment.png)
 
 </details>
 
 <details>
-<summary>Complete GitHub conversation for the V3 conflict test</summary>
+<summary>Complete GitHub conversation for the conflict test</summary>
 
 The [bot's comment](https://github.com/Tausif4171/DecisionCapture/pull/56#issuecomment-6032200109) includes evidence, confidence, similarity, and a link to the historical decision for the same test.
 
@@ -212,7 +213,7 @@ APP_BASE_URL=https://your-dashboard.example.com
 
 In a `.env` file, encode private-key line breaks as `\n`. Approve requested permission updates on the installed App as well as saving them in App settings.
 
-A `GITHUB_API_TOKEN` is supported for PR enrichment and review comments. The V2 issue picker and synchronization use the configured GitHub App connection. An administrator or maintainer activates that connection from a decision's Linked context panel.
+A `GITHUB_API_TOKEN` is supported for PR enrichment and review comments. The issue picker and synchronization use the configured GitHub App connection. An administrator or maintainer activates that connection from a decision's Linked context panel.
 
 ### Merged-PR GitHub Action
 
@@ -265,7 +266,7 @@ Permissions are checked by the backend:
 
 </details>
 
-## Enable V3
+## Enable relationship and conflict analysis
 
 First verify database migrations, queue workers, GitHub App permissions, and both Ollama models. For Docker, download the embedding model:
 
@@ -328,9 +329,9 @@ Playwright starts an isolated Docker stack on ports 3098 and 4010, uses a dispos
 | Reference | Covers |
 | --- | --- |
 | [Environment template](.env.example) | Available configuration and defaults |
-| [V2 GitHub integration](docs/v2-github-integration-runbook.md) | Issue linking, synchronization, permissions, and recovery |
-| [V3 decision relationships](docs/v3-decision-relationships-runbook.md) | Suggestions, human confirmation, stale relationships, and rollout |
-| [V3 conflict intelligence](docs/v3-decision-intelligence-runbook.md) | Candidate selection, GitHub feedback, verification, and rollback |
+| [GitHub integration](docs/v2-github-integration-runbook.md) | Issue linking, synchronization, permissions, and recovery |
+| [Decision relationships](docs/v3-decision-relationships-runbook.md) | Suggestions, human confirmation, stale relationships, and rollout |
+| [Conflict intelligence](docs/v3-decision-intelligence-runbook.md) | Candidate selection, GitHub feedback, verification, and rollback |
 
 <details>
 <summary>API overview</summary>
@@ -373,16 +374,16 @@ docker-compose.yml  Local application and dependencies
 
 ## Review and validation
 
-V3 provides context for human review. Evaluate the evidence before acting on a warning. Results depend on the available history and model output: confidence scores are not measured accuracy, and a clean scan does not guarantee that a PR is conflict-free.
+Relationship suggestions and conflict warnings provide context for human review. Evaluate the evidence before acting. Results depend on the available history and model output: confidence scores are not measured accuracy, and a clean scan does not guarantee that a PR is conflict-free.
 
 Rollout checks and benchmark targets are tracked in the [conflict runbook](docs/v3-decision-intelligence-runbook.md).
 
 ## Roadmap
 
-Planned next versions:
+Planned capabilities:
 
-- **V4 — Decision Learning:** Find recurring decision patterns and compare them with recorded outcomes, such as incidents or reversals. This requires outcome data and validation before drawing conclusions.
-- **V5 — Decision Advisor:** Use relevant historical decisions to suggest approaches, reviewers, and draft architecture decision records (ADRs) before implementation. Suggestions would include sources and remain subject to human review.
+- **Decision Learning:** Find recurring decision patterns and compare them with recorded outcomes, such as incidents or reversals. This requires outcome data and validation before drawing conclusions.
+- **Decision Advisor:** Use relevant historical decisions to suggest approaches, reviewers, and draft architecture decision records (ADRs) before implementation. Suggestions would include sources and remain subject to human review.
 
 Additional context integrations under consideration include automatic document and meeting ingestion, Linear, and Jira.
 
