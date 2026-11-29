@@ -91,25 +91,25 @@ These four examples show captured decisions, linked context, confirmed relations
 
 [PR #15](https://github.com/Tausif4171/DecisionCapture/pull/15) records an indexing choice, reasoning from the review discussion, the alternative, expected impact, and capture history.
 
-![Complete approved database decision page, including reasoning, source PR, changed file, and audit history](docs/screenshots/v1-decision.jpg)
+![Complete approved database decision page, including reasoning, source PR, changed file, and audit history](docs/screenshots/decision-detail-desktop.jpg)
 
 ### Linked GitHub Context
 
 The decision from [PR #30](https://github.com/Tausif4171/DecisionCapture/pull/30) is linked to [issue #29](https://github.com/Tausif4171/DecisionCapture/issues/29), which verifies automatic linking. The issue's status and metadata are synchronized.
 
-![Complete decision page with a synchronized GitHub issue, source PR, reasoning, and audit history](docs/screenshots/v2-linked-context.jpg)
+![Complete decision page with a synchronized GitHub issue, source PR, reasoning, and audit history](docs/screenshots/linked-github-context-desktop.jpg)
 
 ### Confirmed Decision Relationships
 
 A reviewer confirmed that [PR #40](https://github.com/Tausif4171/DecisionCapture/pull/40), which prioritizes explicit PR context, is related to [PR #38](https://github.com/Tausif4171/DecisionCapture/pull/38), which recognizes Markdown rationale sections. The record includes evidence and reviewer attribution.
 
-![Complete decision page showing a confirmed relationship, its evidence, reviewer attribution, and audit events](docs/screenshots/v3-confirmed-relationship.jpg)
+![Complete decision page showing a confirmed relationship, its evidence, reviewer attribution, and audit events](docs/screenshots/confirmed-relationships-desktop.jpg)
 
 ### Open-PR Conflict Review
 
 [PR #56](https://github.com/Tausif4171/DecisionCapture/pull/56) tests a proposal against the rejected decision from [PR #55](https://github.com/Tausif4171/DecisionCapture/pull/55). Both use documentation-only authentication-policy fixtures; runtime authentication is unchanged.
 
-![Complete conflict review page showing the advisory notice, evidence, confidence, source links, and Dismiss and Resolve controls](docs/screenshots/v3-conflict-review.jpg)
+![Complete conflict review page showing the advisory notice, evidence, confidence, source links, and Dismiss and Resolve controls](docs/screenshots/conflict-review-desktop.jpg)
 
 <details>
 <summary>More screenshots: Dashboard, Decision Memory, Review Queue, and GitHub PR Review Comment</summary>
@@ -120,7 +120,7 @@ The search, review queue, and PR comment images are earlier captures; their coun
 
 This dashboard capture shows 25 stored decisions, review progress, recent decisions, and categories.
 
-![Complete current dashboard showing decision counts, review progress, recent decisions, and categories](docs/screenshots/product-dashboard.jpg)
+![Complete current dashboard showing decision counts, review progress, recent decisions, and categories](docs/screenshots/dashboard-desktop.jpg)
 
 ### Decision Memory
 
@@ -147,7 +147,7 @@ The bot links the PR conversation back to the decision record and updates its co
 
 The [bot's comment](https://github.com/Tausif4171/DecisionCapture/pull/56#issuecomment-6032200109) includes evidence, confidence, similarity, and a link to the historical decision for the same test.
 
-![Complete GitHub PR 56 conversation, including the DecisionCapture conflict review comment](docs/screenshots/v3-github-conflict.jpg)
+![Complete GitHub PR 56 conversation, including the DecisionCapture conflict review comment](docs/screenshots/github-conflict-conversation-desktop.jpg)
 
 </details>
 
