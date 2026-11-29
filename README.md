@@ -22,9 +22,9 @@ Search finds stored decisions by text, repository, category, status, author, or 
 
 ### V2: Connect the context
 
-Decisions can be linked to GitHub issues through an issue picker, an explicit reference in the merged PR description, or a manual URL.
+DecisionCapture automatically links GitHub issues explicitly referenced in a merged PR description. Reviewers can also link issues through the issue picker or a manual URL.
 
-GitHub issue synchronization stores metadata and the last successful sync time. If an issue becomes unavailable, its link and last known metadata remain. Document and meeting URLs can be linked manually; automatic ingestion and Linear/Jira integrations are not implemented.
+GitHub issue synchronization stores metadata and the last successful sync time. If an issue becomes unavailable, its link and last known metadata remain. Document and meeting URLs can be linked manually.
 
 ### V3: Review relationships and conflicts
 
@@ -42,13 +42,13 @@ Both V3 workflows are disabled by default and enabled separately.
 | Area | Current scope | Status |
 | --- | --- | --- |
 | V1 — Capture | PR capture, extraction, search, review, and audit history | Implemented |
-| V2 — Context | Manual context links and GitHub issue linking/synchronization | Implemented; automatic integration is limited to GitHub issues |
-| V3 — Intelligence | Reviewed decision relationships and advisory open-PR conflict detection | Implemented; remaining operational checks and scale benchmarks are pending |
-| Observability | Metrics, dependency health, and alerting | Separate implementation; integration into `master` and production validation are pending |
+| V2 — Context | Automatic GitHub issue linking, synchronized metadata, and manual context links | Implemented |
+| V3 — Intelligence | Reviewed decision relationships and advisory open-PR conflict detection | Implemented |
+| Observability | Metrics, dependency health, and alerting | In development |
 
 ### Observability rollout
 
-The metrics endpoint, instrumentation, alert rules, and runbook are implemented on a separate branch and are not included in `master` yet. Integration, production metric collection, alert routing, and end-to-end recovery testing remain pending.
+The metrics endpoint, instrumentation, alert rules, and runbook are implemented on a separate development branch. Next steps are integration into `master`, monitoring setup, and end-to-end alert and recovery verification.
 
 ## Quick start
 
@@ -111,9 +111,15 @@ These four examples show V1 capture, V2 linked context, and both V3 workflows. O
 ![Complete conflict review page showing the advisory notice, evidence, confidence, source links, and Dismiss and Resolve controls](docs/screenshots/v3-conflict-review.jpg)
 
 <details>
-<summary>More screenshots: Decision Memory, Review Queue, GitHub PR Review Comment, and Dashboard</summary>
+<summary>More screenshots: Dashboard, Decision Memory, Review Queue, and GitHub PR Review Comment</summary>
 
 The V1 search, review queue, and PR comment images are earlier captures; their counts and navigation reflect that stage of development.
+
+### Dashboard
+
+This dashboard capture shows 25 stored decisions, review progress, recent decisions, and categories.
+
+![Complete current dashboard showing decision counts, review progress, recent decisions, and categories](docs/screenshots/product-dashboard.jpg)
 
 ### Decision Memory
 
@@ -132,12 +138,6 @@ The V1 search, review queue, and PR comment images are earlier captures; their c
 **V1:** The bot links the PR conversation back to the decision record and updates its comment as review progresses.
 
 ![Complete GitHub App review comment showing an approved decision, reviewer attribution, and a link to the stored record](docs/screenshots/github-pr-comment.png)
-
-### Dashboard
-
-This dashboard capture shows 25 stored decisions, review progress, recent decisions, and categories.
-
-![Complete current dashboard showing decision counts, review progress, recent decisions, and categories](docs/screenshots/product-dashboard.jpg)
 
 </details>
 
@@ -371,15 +371,19 @@ docker-compose.yml  Local application and dependencies
 
 </details>
 
-## Current limits
+## Review and validation
 
-V3 suggestions depend on the available PR history, model output, and evidence thresholds. A clean scan does not prove a PR is conflict-free, and confidence scores are not measured accuracy guarantees. Production readiness still requires completing the operational checks and 1,000/10,000/100,000-decision benchmarks in the runbooks.
+V3 provides context for human review. Evaluate the evidence before acting on a warning. Results depend on the available history and model output: confidence scores are not measured accuracy, and a clean scan does not guarantee that a PR is conflict-free.
+
+Rollout checks and benchmark targets are tracked in the [conflict runbook](docs/v3-decision-intelligence-runbook.md).
 
 ## Roadmap
 
-V4 and V5 are planned and are not implemented:
+Planned next versions:
 
 - **V4 — Decision Learning:** Find recurring decision patterns and compare them with recorded outcomes, such as incidents or reversals. This requires outcome data and validation before drawing conclusions.
 - **V5 — Decision Advisor:** Use relevant historical decisions to suggest approaches, reviewers, and draft architecture decision records (ADRs) before implementation. Suggestions would include sources and remain subject to human review.
+
+Additional context integrations under consideration include automatic document and meeting ingestion, Linear, and Jira.
 
 Maintained by [Tausif Khan](https://github.com/Tausif4171). Report bugs or suggest improvements through [GitHub Issues](https://github.com/Tausif4171/decisioncapture/issues), including reproduction steps and relevant logs with credentials removed.
